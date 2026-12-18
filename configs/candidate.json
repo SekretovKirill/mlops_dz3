@@ -1,0 +1,15 @@
+{
+  "name": "candidate",
+  "prompt_version": "support-v1",
+  "retrieval": {
+    "top_k": 5,
+    "chunk_chars": 900,
+    "chunk_overlap": 100,
+    "rerank_title_match": true
+  },
+  "generation": {
+    "temperature": 0.1,
+    "max_output_tokens": 600
+  },
+  "change_note": "Single intended change: add a deterministic title-match boost after vector retrieval."
+}

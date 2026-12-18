@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16.8
+    environment:
+      POSTGRES_DB: nimbusdesk
+      POSTGRES_USER: nimbusdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbusdesk -d nimbusdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+    healthcheck:
+      test: ["CMD", "bash", "-lc", "exec 3<>/dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  domain:
+    build: .
+    command: ["uvicorn", "nimbusdesk.domain:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      DOMAIN_DB: /state/service.sqlite3
+      SERVICE_STATE_FILE: /app/data/service_state.json
+      DOMAIN_ADMIN_TOKEN: ${DOMAIN_ADMIN_TOKEN:-local-admin-only}
+    volumes:
+      - domain_data:/state
+    ports:
+      - "127.0.0.1:${DOMAIN_HOST_PORT:-8001}:8001"
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://nimbusdesk:${POSTGRES_PASSWORD:-local-dev-only}@postgres:5432/nimbusdesk
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-nimbusdesk_gemini_embedding_001}
+      QDRANT_MEMORY_COLLECTION: ${QDRANT_MEMORY_COLLECTION:-nimbusdesk_gemini_memory_embedding_001}
+      DOMAIN_URL: http://domain:8001
+      DOMAIN_ADMIN_TOKEN: ${DOMAIN_ADMIN_TOKEN:-local-admin-only}
+      API_TOKEN_ALICE: ${API_TOKEN_ALICE:-local-alice-token}
+      API_TOKEN_ANTON: ${API_TOKEN_ANTON:-local-anton-token}
+      API_TOKEN_OLGA: ${API_TOKEN_OLGA:-local-olga-token}
+      API_TOKEN_BORIS: ${API_TOKEN_BORIS:-local-boris-token}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      LLM_API_KEY: ${LLM_API_KEY:-not-configured}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.1-flash-lite}
+      LLM_MIN_INTERVAL_SECONDS: ${LLM_MIN_INTERVAL_SECONDS:-5.5}
+      LLM_REQUEST_BUDGET: ${LLM_REQUEST_BUDGET:-450}
+      EMBEDDING_URL: ${EMBEDDING_URL:-https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-001}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-configured}
+      EMBEDDING_API_STYLE: ${EMBEDDING_API_STYLE:-gemini}
+      CONFIG_NAME: ${CONFIG_NAME:-baseline}
+      MAX_AGENT_STEPS: ${MAX_AGENT_STEPS:-4}
+      MAX_LLM_CALLS: ${MAX_LLM_CALLS:-5}
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-60}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-600}
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-8}
+      APP_URL: http://app:8000
+      DOMAIN_URL_PUBLIC: http://domain:8001
+      INPUT_COST_PER_1M: ${INPUT_COST_PER_1M:-}
+      OUTPUT_COST_PER_1M: ${OUTPUT_COST_PER_1M:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8000}:8000"
+    volumes:
+      - ./reports:/app/reports
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  domain_data:

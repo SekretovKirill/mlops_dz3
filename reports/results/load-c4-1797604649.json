@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "concurrency": 4,
+    "requested": 15,
+    "successes": 15,
+    "errors": 0,
+    "p50_first_text_ms": 43677.279,
+    "p95_first_text_ms": 44459.193999999996,
+    "p50_duration_ms": 43754.893,
+    "p95_duration_ms": 44544.8055,
+    "throughput_per_second": 0.0923,
+    "warmup_excluded": 1,
+    "note": "p95 is highly uncertain at n=15; provider-side TTFT is not observable here."
+  },
+  "results": [
+    {
+      "index": 0,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 35913.15,
+      "duration_ms": 35997.254,
+      "error": null,
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 78
+    },
+    {
+      "index": 1,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 24908.004,
+      "duration_ms": 25008.11,
+      "error": null,
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 87
+    },
+    {
+      "index": 2,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 30517.575,
+      "duration_ms": 30619.981,
+      "error": null,
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 114
+    },
+    {
+      "index": 3,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 41304.789,
+      "duration_ms": 41417.034,
+      "error": null,
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 200
+    },
+    {
+      "index": 4,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 43760.217,
+      "duration_ms": 44036.537,
+      "error": null,
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 462
+    },
+    {
+      "index": 5,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 43677.279,
+      "duration_ms": 43754.893,
+      "error": null,
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 78
+    },
+    {
+      "index": 6,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 44672.176,
+      "duration_ms": 44763.825,
+      "error": null,
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 87
+    },
+    {
+      "index": 7,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 43918.135,
+      "duration_ms": 44010.597,
+      "error": null,
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 114
+    },
+    {
+      "index": 8,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 43784.085,
+      "duration_ms": 43964.442,
+      "error": null,
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 323
+    },
+    {
+      "index": 9,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 43999.411,
+      "duration_ms": 44333.241,
+      "error": null,
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 462
+    },
+    {
+      "index": 10,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 44367.916,
+      "duration_ms": 44450.94,
+      "error": null,
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 78
+    },
+    {
+      "index": 11,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 44149.204,
+      "duration_ms": 44249.775,
+      "error": null,
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 87
+    },
+    {
+      "index": 12,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 38499.623,
+      "duration_ms": 38583.617,
+      "error": null,
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 114
+    },
+    {
+      "index": 13,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 38265.734,
+      "duration_ms": 38446.569,
+      "error": null,
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 188
+    },
+    {
+      "index": 14,
+      "concurrency": 4,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 37076.304,
+      "duration_ms": 37382.414,
+      "error": null,
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 462
+    }
+  ]
+}

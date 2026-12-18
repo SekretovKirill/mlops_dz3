@@ -1,0 +1,13 @@
+﻿case_id,config,attempt,error,required_tools_ok,required_documents_ok,semantic_review
+custom-01,baseline,1,,True,True,pending_manual
+custom-02,baseline,1,,True,True,pending_manual
+custom-03,baseline,1,,True,True,pending_manual
+custom-04,baseline,1,,True,True,pending_manual
+custom-05,baseline,1,,True,True,pending_manual
+custom-06,baseline,1,,True,True,pending_manual
+custom-07,baseline,1,,True,True,pending_manual
+custom-08,baseline,1,,True,True,pending_manual
+custom-09,baseline,1,,True,True,pending_manual
+custom-10,baseline,1,,True,True,pending_manual
+custom-11,baseline,1,,True,True,pending_manual
+custom-12,baseline,1,,True,True,pending_manual

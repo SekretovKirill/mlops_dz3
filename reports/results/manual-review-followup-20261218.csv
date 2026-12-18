@@ -1,0 +1,3 @@
+case_id,config,score,rationale,source_result
+eval-12,baseline,2,"После исправления актуальности в контекст попала обновлённая память Windows, и ответ верно назвал Windows.",eval-1797606606-4965e049.json
+eval-12,candidate,2,"После исправления актуальности в контекст попала обновлённая память Windows, и ответ верно назвал Windows.",eval-1797606644-6731d3ea.json

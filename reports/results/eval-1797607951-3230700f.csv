@@ -1,0 +1,5 @@
+﻿case_id,config,attempt,error,required_tools_ok,required_documents_ok,semantic_review
+eval-16,baseline,1,,True,True,pending_manual
+eval-17,baseline,1,,True,True,pending_manual
+eval-16,candidate,1,,True,True,pending_manual
+eval-17,candidate,1,,True,True,pending_manual

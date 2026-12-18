@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "concurrency": 8,
+    "requested": 15,
+    "successes": 6,
+    "errors": 9,
+    "p50_first_text_ms": 47425.629499999995,
+    "p95_first_text_ms": 56299.429,
+    "p50_duration_ms": 50757.325,
+    "p95_duration_ms": 60042.719000000005,
+    "throughput_per_second": 0.1267,
+    "warmup_excluded": 1,
+    "note": "p95 is highly uncertain at n=15; provider-side TTFT is not observable here."
+  },
+  "results": [
+    {
+      "index": 0,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 12244.847,
+      "error": "{\"state\": \"failed\", \"message\": \"Server disconnected without sending a response.\"}",
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 0
+    },
+    {
+      "index": 1,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 58181.702,
+      "duration_ms": 58311.769,
+      "error": null,
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 87
+    },
+    {
+      "index": 2,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 60082.528,
+      "error": "{\"state\": \"limited\", \"message\": \"Request deadline exceeded\"}",
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 0
+    },
+    {
+      "index": 3,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 41019.36,
+      "duration_ms": 41219.459,
+      "error": null,
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 323
+    },
+    {
+      "index": 4,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 49778.406,
+      "error": "{\"state\": \"failed\", \"message\": \"Connection error.\"}",
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 0
+    },
+    {
+      "index": 5,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 33997.675,
+      "duration_ms": 34076.571,
+      "error": null,
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 78
+    },
+    {
+      "index": 6,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 32243.721,
+      "error": "{\"state\": \"failed\", \"message\": \"Server disconnected without sending a response.\"}",
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 0
+    },
+    {
+      "index": 7,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 45090.89,
+      "duration_ms": 45176.599,
+      "error": null,
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 114
+    },
+    {
+      "index": 8,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 54636.795,
+      "error": "{\"state\": \"failed\", \"message\": \"Connection error.\"}",
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 0
+    },
+    {
+      "index": 9,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 60019.754,
+      "error": "{\"state\": \"limited\", \"message\": \"Request deadline exceeded\"}",
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 0
+    },
+    {
+      "index": 10,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 60018.076,
+      "error": "{\"state\": \"limited\", \"message\": \"Request deadline exceeded\"}",
+      "prompt": "Сколько версий файла доступно на Team?",
+      "output_chars": 0
+    },
+    {
+      "index": 11,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 60021.246,
+      "error": "{\"state\": \"limited\", \"message\": \"Request deadline exceeded\"}",
+      "prompt": "Сколько дней хранится корзина на Team?",
+      "output_chars": 0
+    },
+    {
+      "index": 12,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 49760.369,
+      "duration_ms": 49911.815,
+      "error": null,
+      "prompt": "Каков лимит одного файла на Team?",
+      "output_chars": 114
+    },
+    {
+      "index": 13,
+      "concurrency": 8,
+      "status": 200,
+      "success": true,
+      "first_text_ms": 50652.61,
+      "duration_ms": 50757.325,
+      "error": null,
+      "prompt": "Доступен ли официальный клиент NimbusDesk для Linux?",
+      "output_chars": 335
+    },
+    {
+      "index": 14,
+      "concurrency": 8,
+      "status": 200,
+      "success": false,
+      "first_text_ms": null,
+      "duration_ms": 60025.658,
+      "error": "{\"state\": \"limited\", \"message\": \"Request deadline exceeded\"}",
+      "prompt": "Обязателен ли пароль для публичной ссылки?",
+      "output_chars": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+services:
+  mock-llm:
+    build: .
+    command: ["uvicorn", "nimbusdesk.mock_llm:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "9000"]
+    environment:
+      DOMAIN_ADMIN_TOKEN: ${DOMAIN_ADMIN_TOKEN:-local-admin-only}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:9000:9000"
+
+  app:
+    environment:
+      LLM_BASE_URL: http://mock-llm:9000/v1
+      LLM_API_KEY: mock
+      LLM_MODEL: deterministic-mock
+      EMBEDDING_URL: http://mock-llm:9000/api/embed
+      EMBEDDING_MODEL: deterministic-chargram-v1
+      EMBEDDING_API_STYLE: ollama
+      EMBEDDING_API_KEY: ""
+      QDRANT_COLLECTION: nimbusdesk_mock_knowledge
+      QDRANT_MEMORY_COLLECTION: nimbusdesk_mock_memory
+    depends_on:
+      mock-llm:
+        condition: service_healthy

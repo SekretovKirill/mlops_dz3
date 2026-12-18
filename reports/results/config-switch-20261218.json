@@ -1,0 +1,57 @@
+{
+  "session_id": "demo-rollout-final-24cb762f",
+  "prompt": "Пройдёт ли один файл 1025 МиБ на Team?",
+  "steps": [
+    {
+      "config": "baseline",
+      "text": "Нет, файл размером 1025 МиБ не получится загрузить на тарифе Team.\n\nСогласно правилам [upload_limits v2], максимальный размер одного файла для тарифа Team составляет 1024 МиБ. Так как ваш файл превышает этот лимит, загрузить его не удастся.",
+      "trace_id": "2fa03cc92ad746a3be0e3215900378bc",
+      "request_id": "a54c29c4-c9e4-429c-84ad-0fff3fb8814c",
+      "error": null,
+      "duration_ms": 12229,
+      "success": true,
+      "checks": {
+        "mentions_current_source": true,
+        "mentions_current_limit": true,
+        "mentions_obsolete_limit": false
+      }
+    },
+    {
+      "config": "candidate",
+      "text": "Нет, файл размером 1025 МиБ не получится загрузить на тарифе Team.\n\nСогласно правилам [upload_limits v2], максимальный размер одного файла для тарифа Team составляет 1024 МиБ. Файлы, превышающие этот лимит, загрузить невозможно — для этого потребуется изменить тариф на Business.",
+      "trace_id": "a734c83be37a49408379c7a2c6aa3838",
+      "request_id": "c9a3aa69-9e21-4c4a-9eaf-0578f351feaf",
+      "error": null,
+      "duration_ms": 11038,
+      "success": true,
+      "checks": {
+        "mentions_current_source": true,
+        "mentions_current_limit": true,
+        "mentions_obsolete_limit": false
+      }
+    },
+    {
+      "config": "baseline",
+      "text": "Нет, файл размером 1025 МиБ не получится загрузить на тарифе Team.\n\nСогласно правилам [upload_limits v2], максимальный размер одного файла для тарифа Team составляет 1024 МиБ. Файлы, превышающие этот лимит, загрузить невозможно; для загрузки такого файла потребуется изменить тариф на Business.",
+      "trace_id": "0a3662257b9a4b23849253925bd649a3",
+      "request_id": "a8c6226f-a4aa-4a77-9ded-622d9ae09039",
+      "error": null,
+      "duration_ms": 11086,
+      "success": true,
+      "checks": {
+        "mentions_current_source": true,
+        "mentions_current_limit": true,
+        "mentions_obsolete_limit": false
+      }
+    }
+  ],
+  "history_configs": [
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline"
+  ],
+  "rollback_preserved_history": true
+}

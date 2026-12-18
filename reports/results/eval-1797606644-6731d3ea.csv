@@ -1,0 +1,2 @@
+﻿case_id,config,attempt,error,required_tools_ok,required_documents_ok,semantic_review
+eval-12,candidate,1,,True,True,pending_manual
